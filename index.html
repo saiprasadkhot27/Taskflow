@@ -4,107 +4,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow - Kanban Board</title>
+    <meta name="description" content="TaskFlow - A smart and responsive task management dashboard">
+    <title>TaskFlow | Task Management Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header class="header">
-        <div class="header-content">
-            <h1>TaskFlow</h1>
-            <p>Organize your work and achieve your goals.</p>
+        <div class="container header-content">
+            <a href="#" class="logo">Task<span>Flow</span></a>
+
+            <button id="themeToggle" class="theme-btn" type="button">
+                🌙 Dark Mode
+            </button>
         </div>
     </header>
 
     <main class="container">
 
-        <section class="task-form">
-            <h2>My Task Board</h2>
-
-            <form>
-                <input type="text" placeholder="Enter your task title">
-
-                <select>
-                    <option value="">Select Priority</option>
-                    <option value="high">High</option>
-                    <option value="medium">Medium</option>
-                    <option value="low">Low</option>
-                </select>
-
-                <button type="button">+ Add Task</button>
-            </form>
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <div>
+                <h1>Welcome to TaskFlow 👋</h1>
+                <p>Organize your work. Manage your time. Achieve your goals.</p>
+                <p id="currentDate"></p>
+            </div>
         </section>
 
-        <section class="board">
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-container">
 
-            <!-- TO DO COLUMN -->
-            <div class="column">
-                <div class="column-header">
-                    <h2>To Do</h2>
-                    <span class="task-count">2</span>
-                </div>
+            <article class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+                <span>All your tasks</span>
+            </article>
 
-                <div class="task-card">
-                    <h3>Learn HTML</h3>
-                    <span class="priority priority-high">High</span>
-                    <p>Due: 21 Dec 2026</p>
-                </div>
+            <article class="stat-card">
+                <h3>To Do</h3>
+                <p id="todoTasks">0</p>
+                <span>Waiting to start</span>
+            </article>
 
-                <div class="task-card">
-                    <h3>Practice CSS</h3>
-                    <span class="priority priority-medium">Medium</span>
-                    <p>Due: 22 Dec 2026</p>
-                </div>
+            <article class="stat-card">
+                <h3>In Progress</h3>
+                <p id="progressTasks">0</p>
+                <span>Currently working</span>
+            </article>
+
+            <article class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+                <span>Successfully finished</span>
+            </article>
+
+        </section>
+
+        <!-- PROGRESS SECTION -->
+        <section class="progress-section">
+
+            <div class="progress-header">
+                <h3>Overall Progress</h3>
+                <span id="progressPercentage">0%</span>
             </div>
 
-            <!-- IN PROGRESS COLUMN -->
-            <div class="column">
-                <div class="column-header">
-                    <h2>In Progress</h2>
-                    <span class="task-count">2</span>
-                </div>
-
-                <div class="task-card">
-                    <h3>Build Portfolio</h3>
-                    <span class="priority priority-high">High</span>
-                    <p>Due: 23 Dec 2026</p>
-                </div>
-
-                <div class="task-card">
-                    <h3>Learn JavaScript</h3>
-                    <span class="priority priority-low">Low</span>
-                    <p>Due: 25 Dec 2026</p>
-                </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
             </div>
 
-            <!-- DONE COLUMN -->
-            <div class="column">
+        </section>
+
+        <!-- ADD TASK FORM -->
+        <section class="form-section">
+
+            <h2 id="formHeading">Create a New Task</h2>
+
+            <form id="taskForm">
+
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Enter your task title"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Describe your task..."
+                        rows="3"
+                        maxlength="500"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus">
+                            <option value="todo">To Do</option>
+                            <option value="progress">In Progress</option>
+                            <option value="done">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDate">Due Date</label>
+                        <input type="date" id="taskDate">
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="primary-btn">
+                        + Add Task
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" class="secondary-btn" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 Search your tasks..."
+            >
+
+            <select id="priorityFilter">
+                <option value="all">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+            </select>
+
+        </section>
+
+        <!-- KANBAN BOARD -->
+        <section class="kanban-board">
+
+            <!-- TO DO -->
+            <div class="kanban-column">
+
                 <div class="column-header">
-                    <h2>Done</h2>
-                    <span class="task-count">2</span>
+                    <h2>📋 To Do</h2>
+                    <span class="task-count" id="todoCount">0</span>
                 </div>
 
-                <div class="task-card">
-                    <h3>Install VS Code</h3>
-                    <span class="priority priority-low">Low</span>
-                    <p>Due: 18 Dec 2026</p>
+                <div class="task-list" id="todoList">
+                    <!-- JavaScript adds tasks here -->
                 </div>
 
-                <div class="task-card">
-                    <h3>Create GitHub Account</h3>
-                    <span class="priority priority-medium">Medium</span>
-                    <p>Due: 19 Dec 2026</p>
+            </div>
+
+            <!-- IN PROGRESS -->
+            <div class="kanban-column">
+
+                <div class="column-header">
+                    <h2>⚡ In Progress</h2>
+                    <span class="task-count" id="progressCount">0</span>
                 </div>
+
+                <div class="task-list" id="progressList">
+                    <!-- JavaScript adds tasks here -->
+                </div>
+
+            </div>
+
+            <!-- COMPLETED -->
+            <div class="kanban-column">
+
+                <div class="column-header">
+                    <h2>✅ Completed</h2>
+                    <span class="task-count" id="doneCount">0</span>
+                </div>
+
+                <div class="task-list" id="doneList">
+                    <!-- JavaScript adds tasks here -->
+                </div>
+
             </div>
 
         </section>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2026 TaskFlow. All Rights Reserved.</p>
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 TaskFlow. Built with HTML, CSS & JavaScript.</p>
+        <p>Plan Smart. Work Better. Achieve More. 🚀</p>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
 </body>
 </html>
