@@ -1,60 +1,73 @@
 
-# 🚀 TaskFlow – Smart Task Management Dashboard
+# 🚀 TaskFlow – Kanban Task Management Dashboard
 
-A modern and responsive Kanban-style task management dashboard built using HTML, CSS and JavaScript.
+TaskFlow is a simple and interactive Kanban task management dashboard built using HTML, CSS, and JavaScript. It helps users organize and track tasks across three stages: To Do, In Progress, and Completed.
 
 ## ✨ Features
 
-- Three task columns:
-  - To Do
-  - In Progress
-  - Done
-- Task priority labels (High, Medium, Low)
-- Task due dates
-- Add, edit and delete tasks
-- Search and filter tasks
-- Dark mode
-- Task progress tracking
-- Responsive design for mobile and desktop
-- LocalStorage support
+- Add new tasks
+- Edit existing tasks
+- Delete tasks
+- Move tasks between Kanban columns
+- Automatic task count updates
+- Search tasks by title
+- Filter tasks by priority
+- Track task completion progress
+- Dark and light theme
+- Save tasks using browser LocalStorage
+- Responsive user interface
 
 ## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
-- Git & GitHub
+- Browser LocalStorage
 
 ## 📂 Project Structure
 
 ```text
 TaskFlow/
+│
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
 ```
 
-## ▶️ How to Run
+## ▶️ How to Run Locally
 
-1. Clone this repository.
+1. Clone this repository:
+
+```bash
+git clone https://github.com/saiprasadkhot27/Taskflow.git
+```
+
 2. Open the project folder in VS Code.
-3. Install the Live Server extension.
-4. Right-click `index.html`.
-5. Select **Open with Live Server**.
+3. Open `index.html` using Live Server.
+4. Start managing your tasks!
 
-## 🎯 Project Purpose
+## 📚 What I Learned
 
-Developed as part of my SkillMe Web Development Internship to improve my frontend development skills.
+- DOM manipulation
+- JavaScript event handling
+- Event delegation
+- Dataset attributes
+- Dynamic rendering
+- Managing application state
+- LocalStorage
+- Git and GitHub version control
+
+
 
 ## 👨‍💻 Author
 
-Created by Saiprasad Khot.
-## Internship
+**Saiprasad Khot**
 
-This project was built during the remote [web development internship](https://www.skill-me-intern.in/internships/full-stack-web-development?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+GitHub: [saiprasadkhot27](https://github.com/saiprasadkhot27)
 
-[![SkillMe web development internship](https://img.shields.io/static/v1?label=SkillMe&message=web%20development%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=2833)
+Project Repository: [TaskFlow](https://github.com/saiprasadkhot27/Taskflow)
 
-Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=2833
+---
 
+⭐ If you find this project useful, consider giving it a star!
